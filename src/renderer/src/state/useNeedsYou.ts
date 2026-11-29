@@ -13,12 +13,21 @@ export function useRequests(all = false): PendingRequest[] {
       noteRequests(list)
       setRequests(all ? list : list.filter(isNeedsYouRequest))
     }
-    const off = window.conduit.onRequests(take)
+    // A full update supersedes an initial snapshot still in flight. Applying
+    // the older list could hide a pending request or bring back a withdrawn one.
+    let initialIsCurrent = true
+    const off = window.conduit.onRequests(list => {
+      initialIsCurrent = false
+      take(list)
+    })
     const offCancel = window.conduit.onEvent(event => {
       if (event.type === 'request.cancel') takeCancel(event.payload)
     })
-    void window.conduit.requests().then(take)
+    void window.conduit.requests().then(list => {
+      if (initialIsCurrent) take(list)
+    })
     return () => {
+      initialIsCurrent = false
       off()
       offCancel()
     }
