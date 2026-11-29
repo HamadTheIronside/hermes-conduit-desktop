@@ -3,6 +3,7 @@ import { t } from '@shared/i18n'
 import { dialable, list, mailtoLink, number, people, share, smsLink, strings, text, textRecipient, type Board, type Card, type Person } from '../state/boards'
 import { Icon } from './icons'
 import { Markdown } from './Markdown'
+import { ReviewPictures } from './ReviewPictures'
 
 /**
  * The cards a conduit_show call showed: drawn here for the plainer kinds,
@@ -65,6 +66,8 @@ function CardView({ card, titled }: { card: Card; titled: boolean }) {
 
 function CardBody({ card }: { card: Card }) {
   switch (card.type) {
+    case 'review':
+      return <ReviewPictures review={card.review} />
     case 'contact':
       return (
         <div className="shown-people">

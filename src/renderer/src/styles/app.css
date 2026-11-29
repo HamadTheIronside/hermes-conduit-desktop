@@ -5675,6 +5675,24 @@ code.file-link:hover {
   margin-top: 0;
 }
 
+.shown-review-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px;
+}
+
+.shown-review-options figure {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shown-review-options img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
 .shown-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
